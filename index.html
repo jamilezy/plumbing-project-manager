@@ -6,6 +6,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ELITE PIPE SOLUTIONS | Project Manager</title>
 
+#quotationPreview {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 10px;
+    color: #1e293b;
+}
+
+.quote-header {
+    border-bottom: 3px solid #123b68;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.quote-header h2 {
+    color: #123b68;
+    margin-bottom: 7px;
+}
+
+.quote-total {
+    background: #eff6ff;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 19px;
+    font-weight: bold;
+    color: #123b68;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #quotationPreview,
+    #quotationPreview * {
+        visibility: visible;
+    }
+
+    #quotationPreview {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 15px;
+        box-shadow: none;
+    }
+
+    .quote-header {
+        border-bottom: 3px solid #123b68;
+    }
+}
+
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -156,6 +211,41 @@ th {
     border-radius: 7px;
     font-size: 12px;
     margin-top: 12px;
+   
+<h2 class="section-title">Customer Quotation Generator</h2>
+
+<div class="panel">
+    <h3>Prepare New Quotation</h3>
+
+    <label>Customer Name</label>
+    <input id="customerName" placeholder="Enter customer name">
+
+    <label>Project Address</label>
+    <input id="projectAddress" placeholder="Enter project address">
+
+    <label>Labour Charges (₦)</label>
+    <input id="quoteLabour" type="number" min="0" value="0">
+
+    <label>Transportation (₦)</label>
+    <input id="quoteTransport" type="number" min="0" value="0">
+
+    <label>Other Expenses (₦)</label>
+    <input id="quoteOther" type="number" min="0" value="0">
+
+    <label>Quotation Remarks</label>
+    <input id="quoteRemark" value="Negotiable">
+
+    <button type="button" id="generateQuote">
+        Generate Quotation
+    </button>
+</div>
+
+<div id="quotationPreview"></div>
+
+<button type="button" id="printQuote" class="hidden">
+    Print / Save Quotation as PDF
+</button>
+ 
 }
 
 footer {
@@ -525,6 +615,115 @@ get("calculateButton").addEventListener("click", calculateCost);
 
 get("search").addEventListener("input", renderMaterials);
 get("filterCategory").addEventListener("change", renderMaterials);
+
+function generateQuotation() {
+
+    const customer = get("customerName").value.trim();
+    const address = get("projectAddress").value.trim();
+
+    if (!customer || !address) {
+        alert("Please enter the customer name and project address.");
+        return;
+    }
+
+    if (!inventory.length) {
+        alert("Please add materials before generating a quotation.");
+        return;
+    }
+
+    const labour = Number(get("quoteLabour").value) || 0;
+    const transport = Number(get("quoteTransport").value) || 0;
+    const other = Number(get("quoteOther").value) || 0;
+
+    if ([labour, transport, other].some(
+        value => !Number.isFinite(value) || value < 0
+    )) {
+        alert("Please enter valid expense amounts.");
+        return;
+    }
+
+    const materialTotal = inventory.reduce(
+        (sum, item) => sum + item.quantity * item.price, 0
+    );
+
+    const grandTotal = materialTotal + labour + transport + other;
+
+    const reference = "EPS-" +
+        new Date().toISOString().slice(0,10).replaceAll("-","") +
+        "-" + Math.floor(Math.random() * 9000 + 1000);
+
+    const rows = inventory.map(item => `
+        <tr>
+            <td>${escapeHTML(item.name)}</td>
+            <td>${item.quantity}</td>
+            <td>${money(item.price)}</td>
+            <td>${money(item.quantity * item.price)}</td>
+        </tr>
+    `).join("");
+
+    get("quotationPreview").innerHTML = `
+        <div class="quote-header">
+            <h2>ELITE PIPE SOLUTIONS</h2>
+            <p>Plumbing Installation & Project Services</p>
+            <p>Alagbole, Ogun State (Lagos area also covered)</p>
+            <p>Email: ajamilezy@gmail.com</p>
+        </div>
+
+        <h2>CUSTOMER QUOTATION</h2>
+
+        <p><strong>Reference:</strong> ${reference}</p>
+        <p><strong>Date:</strong> ${new Date().toLocaleDateString("en-NG")}</p>
+        <p><strong>Customer:</strong> ${escapeHTML(customer)}</p>
+        <p><strong>Project Address:</strong> ${escapeHTML(address)}</p>
+
+        <h3 style="margin-top:20px">Material Breakdown</h3>
+
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>QTY</th>
+                    <th>Rate (₦)</th>
+                    <th>Amount (₦)</th>
+                </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+        </table>
+        </div>
+
+        <h3 style="margin-top:20px">Project Expenses</h3>
+
+        <p>Materials: ${money(materialTotal)}</p>
+        <p>Labour: ${money(labour)}</p>
+        <p>Transportation: ${money(transport)}</p>
+        <p>Other Expenses: ${money(other)}</p>
+
+        <div class="quote-total">
+            GRAND TOTAL: ${money(grandTotal)}
+        </div>
+
+        <p style="margin-top:18px">
+            <strong>Remarks:</strong>
+            ${escapeHTML(get("quoteRemark").value)}
+        </p>
+
+        <p style="margin-top:35px">
+            Thank you for choosing ELITE PIPE SOLUTIONS.
+        </p>
+    `;
+
+    get("quotationPreview").style.display = "block";
+    get("printQuote").classList.remove("hidden");
+}
+
+get("generateQuote").addEventListener(
+    "click", generateQuotation
+);
+
+get("printQuote").addEventListener("click", () => {
+    window.print();
+});
 
 renderMaterials();
 
