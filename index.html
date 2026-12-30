@@ -1,1 +1,285 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plumbing Project Manager</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+header {
+    background: #123b68;
+    color: white;
+    padding: 22px;
+}
+header h1 {
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+header p {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+.container {
+    padding: 18px;
+    max-width: 1100px;
+    margin: auto;
+}
+.section-title {
+    margin: 25px 0 14px;
+    font-size: 19px;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+}
+.card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0000000d;
+}
+.card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+.card h2 {
+    color: #123b68;
+    font-size: 21px;
+}
+.panel {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+button {
+    background: #123b68;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 5px 0;
+}
+button:hover {
+    background: #1d568e;
+}
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin: 8px 0 14px;
+}
+label {
+    font-size: 13px;
+    font-weight: bold;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+th, td {
+    text-align: left;
+    padding: 11px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+th {
+    background: #f8fafc;
+}
+.table-wrap {
+    overflow-x: auto;
+}
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Plumbing Project Manager</h1>
+<p>Professional Project & Cost Management System</p>
+</header>
+
+<div class="container">
+
+<h2 class="section-title">Dashboard Overview</h2>
+
+<div class="cards">
+<div class="card">
+<p>Total Projects</p>
+<h2 id="projects">0</h2>
+</div>
+<div class="card">
+<p>Materials Recorded</p>
+<h2 id="materials">0</h2>
+</div>
+<div class="card">
+<p>Total Expenses</p>
+<h2 id="expenses">₦0</h2>
+</div>
+<div class="card">
+<p>Currency</p>
+<h2>NGN (₦)</h2>
+</div>
+</div>
+
+<h2 class="section-title">Materials Management</h2>
+
+<div class="panel">
+<form id="materialForm">
+<label>Material Name</label>
+<input id="materialName" placeholder="e.g. 2-inch PVC Pipe" required>
+
+<label>Quantity</label>
+<input id="quantity" type="number" min="0.01" step="any" placeholder="Enter quantity" required>
+
+<label>Unit Price (₦)</label>
+<input id="price" type="number" min="0" step="any" placeholder="Enter unit price" required>
+
+<button type="submit">Add Material</button>
+</form>
+</div>
+
+<div class="panel">
+<h3>Materials Inventory</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Quantity</th>
+<th>Unit Price</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody id="materialList">
+<tr><td colspan="4">No materials added yet.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<h2 class="section-title">Project Cost Calculator</h2>
+
+<div class="panel">
+<label>Labour Cost (₦)</label>
+<input id="labour" type="number" min="0" value="0">
+
+<label>Transportation Cost (₦)</label>
+<input id="transport" type="number" min="0" value="0">
+
+<label>Other Expenses (₦)</label>
+<input id="other" type="number" min="0" value="0">
+
+<button onclick="calculateCost()">Calculate Project Cost</button>
+
+<h2 id="totalCost" style="margin-top:15px;color:#123b68">
+Total: ₦0
+</h2>
+</div>
+
+</div>
+
+<footer>
+Plumbing Project Manager | Version 1.0 | Open Source Project
+</footer>
+
+<script>
+let inventory = [];
+
+const currency = amount =>
+    new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 2
+    }).format(amount);
+
+document.getElementById("materialForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("materialName").value.trim();
+    const quantity = Number(document.getElementById("quantity").value);
+    const price = Number(document.getElementById("price").value);
+
+    if (!name || quantity <= 0 || price < 0 ||
+        !Number.isFinite(quantity) || !Number.isFinite(price)) return;
+
+    inventory.push({name, quantity, price});
+
+    this.reset();
+    displayMaterials();
+});
+
+function displayMaterials() {
+    const list = document.getElementById("materialList");
+
+    list.innerHTML = "";
+
+    inventory.forEach(item => {
+        list.innerHTML += `
+        <tr>
+        <td>${escapeHTML(item.name)}</td>
+        <td>${item.quantity}</td>
+        <td>${currency(item.price)}</td>
+        <td>${currency(item.quantity * item.price)}</td>
+        </tr>`;
+    });
+
+    if (!inventory.length) {
+        list.innerHTML = '<tr><td colspan="4">No materials added yet.</td></tr>';
+    }
+
+    document.getElementById("materials").textContent = inventory.length;
+    calculateCost();
+}
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function calculateCost() {
+    const materials = inventory.reduce(
+        (sum, item) => sum + item.quantity * item.price, 0
+    );
+
+    const labour = Number(document.getElementById("labour").value) || 0;
+    const transport = Number(document.getElementById("transport").value) || 0;
+    const other = Number(document.getElementById("other").value) || 0;
+
+    const total = materials + labour + transport + other;
+
+    document.getElementById("totalCost").textContent =
+        "Total: " + currency(total);
+
+    document.getElementById("expenses").textContent = currency(total);
+}
+
+</script>
+</body>
+</html>
+
