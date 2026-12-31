@@ -8,302 +8,463 @@
 
 <style>
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
 }
 
 header {
-    background: #123b68;
-    color: white;
-    padding: 24px 18px;
+  background: #123b68;
+  color: white;
+  padding: 24px 18px;
 }
 
-header h1 {
-    font-size: 23px;
-    margin-bottom: 7px;
-}
-
-header p {
-    color: #cbd5e1;
-    font-size: 13px;
-}
+header h1 { font-size: 23px; margin-bottom: 7px; }
+header p { color: #cbd5e1; font-size: 13px; }
 
 .brand {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #93c5fd;
-    margin-bottom: 9px;
-    font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #93c5fd;
+  margin-bottom: 9px;
+  font-weight: bold;
 }
 
 .container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 18px;
+  max-width: 1100px;
+  margin: auto;
+  padding: 18px;
 }
 
 .section-title {
-    font-size: 19px;
-    margin: 25px 0 14px;
+  font-size: 19px;
+  margin: 25px 0 14px;
 }
 
 .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-    gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
 }
 
 .card, .panel {
-    background: white;
-    padding: 18px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px #0000000c;
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0000000c;
 }
 
 .card p {
-    color: #64748b;
-    font-size: 13px;
-    margin-bottom: 12px;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 12px;
 }
 
 .card h2 {
-    color: #123b68;
-    font-size: 20px;
-    overflow-wrap: anywhere;
+  color: #123b68;
+  font-size: 20px;
+  overflow-wrap: anywhere;
 }
 
-.panel {
-    margin-bottom: 15px;
-}
+.panel { margin-bottom: 15px; }
 
 label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-top: 12px;
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 12px;
 }
 
-input, select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    margin-top: 7px;
-    background: white;
-    font-size: 14px;
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  margin-top: 7px;
+  background: white;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
 }
 
-input:focus, select:focus {
-    outline: 2px solid #60a5fa;
-    border-color: #2563eb;
+textarea {
+  min-height: 85px;
+  resize: vertical;
 }
 
 button {
-    background: #123b68;
-    color: white;
-    border: none;
-    padding: 11px 15px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 13px;
-    margin-top: 12px;
+  background: #123b68;
+  color: white;
+  border: none;
+  padding: 11px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-top: 12px;
 }
 
-button:hover {
-    background: #1d568e;
-}
-
-.secondary {
-    background: #64748b;
-}
-
-.delete {
-    background: #dc2626;
-}
-
-.edit {
-    background: #2563eb;
-}
+button:hover { background: #1d568e; }
+.secondary { background: #64748b; }
+.delete { background: #dc2626; }
+.edit { background: #2563eb; }
 
 .actions {
-    display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
 }
 
-.actions button {
-    margin: 3px 0;
-}
+.actions button { margin: 3px 0; }
 
 .table-wrap {
-    width: 100%;
-    overflow-x: auto;
+  width: 100%;
+  overflow-x: auto;
 }
 
 table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 13px;
-    min-width: 620px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 13px;
+  min-width: 620px;
 }
 
 th, td {
-    text-align: left;
-    padding: 12px 9px;
-    border-bottom: 1px solid #e2e8f0;
-    font-size: 13px;
+  text-align: left;
+  padding: 12px 9px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
 }
 
 th {
-    background: #f8fafc;
-    color: #475569;
+  background: #f8fafc;
+  color: #475569;
 }
 
 .search-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
-.hidden {
-    display: none !important;
-}
+.hidden { display: none !important; }
 
 .notice {
-    background: #eff6ff;
-    color: #1e40af;
-    padding: 12px;
-    border-radius: 7px;
-    font-size: 12px;
-    margin-top: 12px;
+  background: #eff6ff;
+  color: #1e40af;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  margin-top: 12px;
 }
 
-/* CUSTOMER QUOTATION STYLING */
+/* ===================================
+   ORIGINAL EPS QUOTATION TEMPLATE
+=================================== */
 
 #quotationPreview {
-    display: none;
-    background: white;
-    padding: 25px;
-    margin-top: 20px;
-    border-radius: 10px;
-    color: #1e293b;
+  display: none;
+  position: relative;
+  width: 100%;
+  max-width: 691px;
+  aspect-ratio: 691 / 1035;
+  margin: 20px auto;
+  background-image: url("elite-quotation-template.webp");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-color: white;
+  overflow: hidden;
+  border: 1px solid #dbeafe;
 }
 
-.quote-header {
-    border-bottom: 3px solid #123b68;
-    padding-bottom: 15px;
-    margin-bottom: 20px;
+.quote-overlay {
+  position: absolute;
+  inset: 0;
+  color: #123b68;
+  font-family: Arial, sans-serif;
 }
 
-.quote-header h2 {
-    color: #123b68;
-    margin-bottom: 7px;
+/* UPDATED BUSINESS ADDRESS */
+
+.quote-contact-update {
+  position: absolute;
+  top: 12.6%;
+  left: 70.5%;
+  width: 28%;
+  height: 4.5%;
+  background: #07518e;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(5px, 1.05vw, 10px);
+  font-weight: bold;
+  line-height: 1.5;
+  padding: 2px;
 }
 
-.quote-header p {
-    margin-top: 5px;
-    font-size: 13px;
+/* QUOTATION NUMBER AND DATE */
+
+.quote-reference,
+.quote-date {
+  position: absolute;
+  left: 53%;
+  width: 43%;
+  font-size: clamp(5px, 1vw, 10px);
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
-.quote-total {
-    background: #eff6ff;
-    padding: 15px;
-    margin-top: 20px;
-    font-size: 19px;
-    font-weight: bold;
-    color: #123b68;
+.quote-reference { top: 18.3%; }
+.quote-date { top: 20.1%; }
+
+/* CUSTOMER DETAILS */
+
+.quote-field {
+  position: absolute;
+  font-size: clamp(5px, .95vw, 9px);
+  color: #123b68;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.quote-details p,
-.quote-expenses p {
-    margin-top: 9px;
-    font-size: 14px;
+.client-name {
+  top: 23.2%;
+  left: 12.5%;
+  width: 35%;
+}
+
+.client-phone {
+  top: 25.1%;
+  left: 12.5%;
+  width: 35%;
+}
+
+.client-email {
+  top: 27%;
+  left: 12.5%;
+  width: 35%;
+}
+
+.project-location {
+  top: 23.2%;
+  left: 52%;
+  width: 43%;
+}
+
+.project-address {
+  top: 25.1%;
+  left: 52%;
+  width: 43%;
+}
+
+.quote-validity {
+  top: 27%;
+  left: 52%;
+  width: 43%;
+}
+
+/* MATERIAL ROWS
+   Original template already contains
+   S/NO column and row numbers.
+*/
+
+.quote-rows {
+  position: absolute;
+  top: 30.2%;
+  left: 10.3%;
+  width: 88.6%;
+  height: 45.1%;
+  display: grid;
+  grid-template-rows: repeat(50, 1fr);
+}
+
+.quote-row {
+  display: grid;
+  grid-template-columns: 43.8% 12.5% 12.5% 15.5% 15.7%;
+  align-items: center;
+  overflow: hidden;
+  font-size: clamp(4px, .82vw, 8px);
+  color: #123b68;
+}
+
+.quote-row span {
+  padding: 0 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.quote-row span:nth-child(2) {
+  text-align: center;
+}
+
+.quote-row span:nth-child(3),
+.quote-row span:nth-child(4) {
+  text-align: right;
+}
+
+.quote-row span:nth-child(5) {
+  padding-left: 3px;
+}
+
+/* TOTAL AMOUNTS */
+
+.quote-totals {
+  position: absolute;
+  top: 75.9%;
+  left: 74%;
+  width: 23%;
+  height: 4.4%;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  font-size: clamp(5px, .95vw, 9px);
+  font-weight: bold;
+  text-align: right;
+}
+
+.quote-totals div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 5px;
+  overflow: hidden;
+}
+
+/* REMARK */
+
+.quote-remark {
+  position: absolute;
+  top: 80.5%;
+  left: 5%;
+  right: 5%;
+  font-size: clamp(5px, .9vw, 9px);
+  font-weight: bold;
+}
+
+/* PREVIEW CONTROLS */
+
+.quote-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.quote-controls button {
+  margin: 0;
 }
 
 footer {
-    text-align: center;
-    padding: 25px;
-    color: #64748b;
-    font-size: 12px;
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+  font-size: 12px;
 }
+
+/* MOBILE */
 
 @media(max-width: 500px) {
-    .search-row {
-        grid-template-columns: 1fr;
-    }
+  .search-row {
+    grid-template-columns: 1fr;
+  }
 
-    header h1 {
-        font-size: 20px;
-    }
+  header h1 { font-size: 20px; }
 
-    #quotationPreview {
-        padding: 15px;
-    }
+  #quotationPreview {
+    width: 100%;
+  }
+
+  .quote-row {
+    font-size: 5px;
+  }
 }
+
+/* PRINT A4 */
 
 @media print {
-    @page {
-        size: A4;
-        margin: 12mm;
-    }
 
-    body * {
-        visibility: hidden !important;
-    }
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
 
-    #quotationPreview,
-    #quotationPreview * {
-        visibility: visible !important;
-    }
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
 
-    #quotationPreview {
-        display: block !important;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        margin: 0;
-        padding: 10px;
-        box-shadow: none;
-        border-radius: 0;
-    }
+  body * {
+    visibility: hidden !important;
+  }
 
-    #quotationPreview table {
-        min-width: 0;
-        width: 100%;
-        font-size: 11px;
-    }
+  #quotationPreview,
+  #quotationPreview * {
+    visibility: visible !important;
+  }
 
-    #quotationPreview th,
-    #quotationPreview td {
-        padding: 7px 5px;
-        font-size: 11px;
-    }
+  #quotationPreview {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 210mm;
+    height: 297mm;
+    max-width: none;
+    margin: 0;
+    border: none;
+    overflow: hidden;
+    background-size: 100% 100%;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
 
-    .quote-header {
-        border-bottom: 3px solid #123b68;
-    }
+  .quote-row {
+    font-size: 7pt;
+  }
 
-    .quote-total {
-        break-inside: avoid;
-    }
+  .quote-field,
+  .quote-reference,
+  .quote-date {
+    font-size: 7pt;
+  }
+
+  .quote-contact-update {
+    font-size: 7pt;
+  }
+
+  .quote-totals {
+    font-size: 7pt;
+  }
+
+  .quote-remark {
+    font-size: 7pt;
+  }
 }
+
+/* ===================================
+   END QUOTATION TEMPLATE
+=================================== */
 </style>
 </head>
 
 <body>
 
 <header>
-    <div class="brand">ELITE PIPE SOLUTIONS</div>
-    <h1>Plumbing Project Manager</h1>
-    <p>Professional Project & Cost Management System</p>
+  <div class="brand">ELITE PIPE SOLUTIONS</div>
+  <h1>Plumbing Project Manager</h1>
+  <p>Professional Project & Cost Management System</p>
 </header>
 
 <div class="container">
@@ -313,25 +474,27 @@ footer {
 <h2 class="section-title">Business Dashboard</h2>
 
 <div class="cards">
-    <div class="card">
-        <p>Total Projects</p>
-        <h2 id="projectCount">0</h2>
-    </div>
 
-    <div class="card">
-        <p>Materials Recorded</p>
-        <h2 id="materialCount">0</h2>
-    </div>
+  <div class="card">
+    <p>Total Projects</p>
+    <h2 id="projectCount">0</h2>
+  </div>
 
-    <div class="card">
-        <p>Inventory Value</p>
-        <h2 id="inventoryValue">₦0</h2>
-    </div>
+  <div class="card">
+    <p>Materials Recorded</p>
+    <h2 id="materialCount">0</h2>
+  </div>
 
-    <div class="card">
-        <p>Project Cost</p>
-        <h2 id="expenses">₦0</h2>
-    </div>
+  <div class="card">
+    <p>Inventory Value</p>
+    <h2 id="inventoryValue">₦0</h2>
+  </div>
+
+  <div class="card">
+    <p>Project Cost</p>
+    <h2 id="expenses">₦0</h2>
+  </div>
+
 </div>
 
 <!-- MATERIALS MANAGEMENT -->
@@ -340,58 +503,58 @@ footer {
 
 <div class="panel">
 
-    <h3 id="formTitle">Add New Material</h3>
+  <h3 id="formTitle">Add New Material</h3>
 
-    <form id="materialForm">
+  <form id="materialForm">
 
-        <input type="hidden" id="editId">
+    <input type="hidden" id="editId">
 
-        <label>Material Name</label>
-        <input id="materialName"
-               placeholder="e.g. 2-inch PVC Pipe"
-               required maxlength="100">
+    <label>Material Name</label>
+    <input id="materialName"
+      placeholder="e.g. 2-inch PVC Pipe"
+      required maxlength="100">
 
-        <label>Material Category</label>
-        <select id="category" required>
-            <option value="Pipes">Pipes</option>
-            <option value="Fittings">Fittings</option>
-            <option value="Valves">Valves</option>
-            <option value="Accessories">Accessories</option>
-            <option value="Sanitary Ware">Sanitary Ware</option>
-            <option value="Other">Other</option>
-        </select>
+    <label>Material Category</label>
+    <select id="category" required>
+      <option value="Pipes">Pipes</option>
+      <option value="Fittings">Fittings</option>
+      <option value="Valves">Valves</option>
+      <option value="Accessories">Accessories</option>
+      <option value="Sanitary Ware">Sanitary Ware</option>
+      <option value="Other">Other</option>
+    </select>
 
-        <label>Quantity</label>
-        <input id="quantity"
-               type="number"
-               min="0.01"
-               step="any"
-               placeholder="Enter quantity"
-               required>
+    <label>Quantity</label>
+    <input id="quantity"
+      type="number"
+      min="0.01"
+      step="any"
+      placeholder="Enter quantity"
+      required>
 
-        <label>Unit Price (₦)</label>
-        <input id="price"
-               type="number"
-               min="0"
-               step="any"
-               placeholder="Enter unit price"
-               required>
+    <label>Unit Price (₦)</label>
+    <input id="price"
+      type="number"
+      min="0"
+      step="any"
+      placeholder="Enter unit price"
+      required>
 
-        <button type="submit" id="saveButton">
-            Add Material
-        </button>
+    <button type="submit" id="saveButton">
+      Add Material
+    </button>
 
-        <button type="button"
-                class="secondary hidden"
-                id="cancelButton">
-            Cancel Edit
-        </button>
+    <button type="button"
+      class="secondary hidden"
+      id="cancelButton">
+      Cancel Edit
+    </button>
 
-    </form>
+  </form>
 
-    <div class="notice">
-        All prices are recorded in Nigerian Naira (₦).
-    </div>
+  <div class="notice">
+    All prices are recorded in Nigerian Naira (₦).
+  </div>
 
 </div>
 
@@ -399,38 +562,44 @@ footer {
 
 <div class="panel">
 
-    <h3>Materials Inventory</h3>
+  <h3>Materials Inventory</h3>
 
-    <div class="search-row">
-        <input id="search" placeholder="Search materials...">
+  <div class="search-row">
 
-        <select id="filterCategory">
-            <option value="">All Categories</option>
-            <option value="Pipes">Pipes</option>
-            <option value="Fittings">Fittings</option>
-            <option value="Valves">Valves</option>
-            <option value="Accessories">Accessories</option>
-            <option value="Sanitary Ware">Sanitary Ware</option>
-            <option value="Other">Other</option>
-        </select>
-    </div>
+    <input id="search" placeholder="Search materials...">
 
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Material</th>
-                    <th>Category</th>
-                    <th>Quantity</th>
-                    <th>Unit Price</th>
-                    <th>Total</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+    <select id="filterCategory">
+      <option value="">All Categories</option>
+      <option value="Pipes">Pipes</option>
+      <option value="Fittings">Fittings</option>
+      <option value="Valves">Valves</option>
+      <option value="Accessories">Accessories</option>
+      <option value="Sanitary Ware">Sanitary Ware</option>
+      <option value="Other">Other</option>
+    </select>
 
-            <tbody id="materialList"></tbody>
-        </table>
-    </div>
+  </div>
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Material</th>
+          <th>Category</th>
+          <th>Quantity</th>
+          <th>Unit Price</th>
+          <th>Total</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody id="materialList"></tbody>
+
+    </table>
+
+  </div>
 
 </div>
 
@@ -440,512 +609,641 @@ footer {
 
 <div class="panel">
 
-    <label>Labour Cost (₦)</label>
-    <input id="labour" type="number" min="0" value="0">
+  <label>Labour Cost (₦)</label>
+  <input id="labour" type="number" min="0" value="0">
 
-    <label>Transportation Cost (₦)</label>
-    <input id="transport" type="number" min="0" value="0">
+  <label>Transportation Cost (₦)</label>
+  <input id="transport" type="number" min="0" value="0">
 
-    <label>Other Expenses (₦)</label>
-    <input id="other" type="number" min="0" value="0">
+  <label>Other Expenses (₦)</label>
+  <input id="other" type="number" min="0" value="0">
 
-    <h3 style="margin-top:18px;color:#123b68">
-        Material Cost: <span id="materialCost">₦0</span>
-    </h3>
+  <h3 style="margin-top:18px;color:#123b68">
+    Material Cost: <span id="materialCost">₦0</span>
+  </h3>
 
-    <h2 id="totalCost" style="margin-top:12px;color:#123b68">
-        Total Project Cost: ₦0
-    </h2>
+  <h2 id="totalCost" style="margin-top:12px;color:#123b68">
+    Total Project Cost: ₦0
+  </h2>
 
-    <button type="button" id="calculateButton">
-        Calculate Project Cost
-    </button>
+  <button type="button" id="calculateButton">
+    Calculate Project Cost
+  </button>
 
 </div>
 
-<!-- CUSTOMER QUOTATION GENERATOR -->
+<!-- CUSTOMER QUOTATION FORM -->
 
 <h2 class="section-title">Customer Quotation Generator</h2>
 
 <div class="panel">
 
-    <h3>Prepare New Quotation</h3>
+  <h3>Prepare New Quotation</h3>
 
-    <label>Customer Name</label>
-    <input id="customerName"
-           placeholder="Enter customer name">
+  <label>Customer Name</label>
+  <input id="customerName"
+    placeholder="Enter customer name">
 
-    <label>Project Address</label>
-    <input id="projectAddress"
-           placeholder="Enter project address">
+  <label>Customer Phone Number</label>
+  <input id="customerPhone"
+    type="tel"
+    placeholder="Enter customer phone">
 
-    <label>Labour Charges (₦)</label>
-    <input id="quoteLabour"
-           type="number"
-           min="0"
-           step="any"
-           value="0">
+  <label>Customer Email</label>
+  <input id="customerEmail"
+    type="email"
+    placeholder="Enter customer email">
 
-    <label>Transportation (₦)</label>
-    <input id="quoteTransport"
-           type="number"
-           min="0"
-           step="any"
-           value="0">
+  <label>Project Location</label>
+  <input id="projectLocation"
+    placeholder="Enter project location">
 
-    <label>Other Expenses (₦)</label>
-    <input id="quoteOther"
-           type="number"
-           min="0"
-           step="any"
-           value="0">
+  <label>Project Address</label>
+  <input id="projectAddress"
+    placeholder="Enter full project address">
 
-    <label>Quotation Remarks</label>
-    <input id="quoteRemark" value="Negotiable">
+  <label>Project Description</label>
+  <input id="projectTitle"
+    placeholder="e.g. Plumbing installation">
 
-    <button type="button" id="generateQuote">
-        Generate Quotation
-    </button>
+  <label>Quotation Validity</label>
+  <input id="quoteValidity"
+    value="14 Days">
+
+  <label>Labour Charges (₦)</label>
+  <input id="quoteLabour"
+    type="number"
+    min="0"
+    step="any"
+    value="0">
+
+  <label>Transportation (₦)</label>
+  <input id="quoteTransport"
+    type="number"
+    min="0"
+    step="any"
+    value="0">
+
+  <label>Other Expenses (₦)</label>
+  <input id="quoteOther"
+    type="number"
+    min="0"
+    step="any"
+    value="0">
+
+  <label>Discount (₦)</label>
+  <input id="quoteDiscount"
+    type="number"
+    min="0"
+    step="any"
+    value="0">
+
+  <label>Quotation Remarks</label>
+  <input id="quoteRemark"
+    value="Negotiable">
+
+  <button type="button" id="generateQuote">
+    Generate Quotation
+  </button>
 
 </div>
 
+<!-- QUOTATION PREVIEW -->
+
 <div id="quotationPreview"></div>
 
-<button type="button"
-        id="printQuote"
-        class="hidden">
+<div class="quote-controls">
+
+  <button type="button"
+    id="printQuote"
+    class="hidden">
     Print / Save Quotation as PDF
-</button>
+  </button>
+
+  <button type="button"
+    id="newQuote"
+    class="secondary hidden">
+    Prepare New Quotation
+  </button>
+
+</div>
 
 </div>
 
 <footer>
-    ELITE PIPE SOLUTIONS<br>
-    Plumbing Project Manager | Version 1.2
+  ELITE PIPE SOLUTIONS<br>
+  Plumbing Project Manager | Version 1.3
 </footer>
 
 <script>
+
+/* ===================================
+   STORAGE AND GENERAL FUNCTIONS
+=================================== */
 
 const STORAGE_KEY = "elite_plumbing_inventory_v1";
 
 let inventory = [];
 
 try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    inventory = saved ? JSON.parse(saved) : [];
+  const saved = localStorage.getItem(STORAGE_KEY);
+  inventory = saved ? JSON.parse(saved) : [];
 
-    if (!Array.isArray(inventory)) {
-        inventory = [];
-    }
-} catch {
+  if (!Array.isArray(inventory)) {
     inventory = [];
+  }
+} catch {
+  inventory = [];
 }
 
 const money = value => new Intl.NumberFormat("en-NG", {
-    style: "currency",
-    currency: "NGN",
-    maximumFractionDigits: 2
+  style: "currency",
+  currency: "NGN",
+  maximumFractionDigits: 2
 }).format(value);
 
 const get = id => document.getElementById(id);
 
-// Safely display customer-entered text in quotations.
-
 function escapeHTML(value) {
-    const element = document.createElement("div");
-    element.textContent = String(value ?? "");
-    return element.innerHTML;
+  const element = document.createElement("div");
+  element.textContent = String(value ?? "");
+  return element.innerHTML;
 }
 
 function saveInventory() {
-    try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(inventory)
-        );
-    } catch {
-        alert("Unable to save data. Check your browser storage.");
-    }
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(inventory)
+    );
+  } catch {
+    alert("Unable to save data. Check your browser storage.");
+  }
 }
 
-// MATERIALS DISPLAY
+/* ===================================
+   MATERIALS MANAGEMENT
+=================================== */
 
 function renderMaterials() {
 
-    const list = get("materialList");
-    const search = get("search").value.toLowerCase();
-    const filter = get("filterCategory").value;
+  const list = get("materialList");
+  const search = get("search").value.toLowerCase();
+  const filter = get("filterCategory").value;
 
-    list.replaceChildren();
+  list.replaceChildren();
 
-    const filtered = inventory.filter(item =>
-        item.name.toLowerCase().includes(search) &&
-        (!filter || item.category === filter)
-    );
+  const filtered = inventory.filter(item =>
+    item.name.toLowerCase().includes(search) &&
+    (!filter || item.category === filter)
+  );
 
-    if (!filtered.length) {
+  if (!filtered.length) {
 
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
 
-        cell.colSpan = 6;
+    cell.colSpan = 6;
 
-        cell.textContent = inventory.length
-            ? "No matching materials found."
-            : "No materials added yet.";
+    cell.textContent = inventory.length
+      ? "No matching materials found."
+      : "No materials added yet.";
 
-        row.appendChild(cell);
-        list.appendChild(row);
-    }
+    row.appendChild(cell);
+    list.appendChild(row);
+  }
 
-    filtered.forEach(item => {
+  filtered.forEach(item => {
 
-        const row = document.createElement("tr");
+    const row = document.createElement("tr");
 
-        [
-            item.name,
-            item.category,
-            item.quantity,
-            money(item.price),
-            money(item.quantity * item.price)
-        ].forEach(value => {
+    [
+      item.name,
+      item.category,
+      item.quantity,
+      money(item.price),
+      money(item.quantity * item.price)
+    ].forEach(value => {
 
-            const cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
-
-        });
-
-        const actions = document.createElement("td");
-        actions.className = "actions";
-
-        const edit = document.createElement("button");
-        edit.textContent = "Edit";
-        edit.className = "edit";
-
-        edit.addEventListener("click", () => {
-            editMaterial(item.id);
-        });
-
-        const remove = document.createElement("button");
-        remove.textContent = "Delete";
-        remove.className = "delete";
-
-        remove.addEventListener("click", () => {
-            deleteMaterial(item.id);
-        });
-
-        actions.append(edit, remove);
-        row.appendChild(actions);
-        list.appendChild(row);
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
 
     });
 
-    get("materialCount").textContent = inventory.length;
+    const actions = document.createElement("td");
+    actions.className = "actions";
 
-    const value = inventory.reduce(
-        (sum, item) => sum + item.quantity * item.price,
-        0
-    );
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.className = "edit";
 
-    get("inventoryValue").textContent = money(value);
+    edit.addEventListener("click", () => {
+      editMaterial(item.id);
+    });
 
-    calculateCost();
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.className = "delete";
+
+    remove.addEventListener("click", () => {
+      deleteMaterial(item.id);
+    });
+
+    actions.append(edit, remove);
+    row.appendChild(actions);
+    list.appendChild(row);
+
+  });
+
+  get("materialCount").textContent = inventory.length;
+
+  const value = inventory.reduce(
+    (sum, item) => sum + item.quantity * item.price,
+    0
+  );
+
+  get("inventoryValue").textContent = money(value);
+
+  calculateCost();
 }
 
-// ADD AND UPDATE MATERIALS
+/* ===================================
+   ADD AND UPDATE MATERIALS
+=================================== */
 
 get("materialForm").addEventListener("submit", function(event) {
 
-    event.preventDefault();
+  event.preventDefault();
 
-    const name = get("materialName").value.trim();
-    const category = get("category").value;
-    const quantity = Number(get("quantity").value);
-    const price = Number(get("price").value);
-    const editId = get("editId").value;
+  const name = get("materialName").value.trim();
+  const category = get("category").value;
+  const quantity = Number(get("quantity").value);
+  const price = Number(get("price").value);
+  const editId = get("editId").value;
 
-    if (
-        !name ||
-        !Number.isFinite(quantity) ||
-        !Number.isFinite(price) ||
-        quantity <= 0 ||
-        price < 0
-    ) {
-        alert("Please enter valid material details.");
-        return;
+  if (
+    !name ||
+    !Number.isFinite(quantity) ||
+    !Number.isFinite(price) ||
+    quantity <= 0 ||
+    price < 0
+  ) {
+    alert("Please enter valid material details.");
+    return;
+  }
+
+  if (editId) {
+
+    const item = inventory.find(x => x.id === editId);
+
+    if (item) {
+      item.name = name;
+      item.category = category;
+      item.quantity = quantity;
+      item.price = price;
     }
 
-    if (editId) {
+  } else {
 
-        const item = inventory.find(x => x.id === editId);
+    inventory.push({
+      id: Date.now().toString() +
+        Math.random().toString(36).slice(2),
+      name,
+      category,
+      quantity,
+      price
+    });
 
-        if (item) {
-            item.name = name;
-            item.category = category;
-            item.quantity = quantity;
-            item.price = price;
-        }
+  }
 
-    } else {
+  saveInventory();
 
-        inventory.push({
-            id: Date.now().toString() + Math.random().toString(36).slice(2),
-            name,
-            category,
-            quantity,
-            price
-        });
+  this.reset();
 
-    }
+  get("editId").value = "";
+  get("formTitle").textContent = "Add New Material";
+  get("saveButton").textContent = "Add Material";
+  get("cancelButton").classList.add("hidden");
 
-    saveInventory();
-
-    this.reset();
-
-    get("editId").value = "";
-    get("formTitle").textContent = "Add New Material";
-    get("saveButton").textContent = "Add Material";
-    get("cancelButton").classList.add("hidden");
-
-    renderMaterials();
+  renderMaterials();
 
 });
 
-// EDIT MATERIAL
+/* EDIT MATERIAL */
 
 function editMaterial(id) {
 
-    const item = inventory.find(x => x.id === id);
+  const item = inventory.find(x => x.id === id);
 
-    if (!item) return;
+  if (!item) return;
 
-    get("editId").value = item.id;
-    get("materialName").value = item.name;
-    get("category").value = item.category;
-    get("quantity").value = item.quantity;
-    get("price").value = item.price;
+  get("editId").value = item.id;
+  get("materialName").value = item.name;
+  get("category").value = item.category;
+  get("quantity").value = item.quantity;
+  get("price").value = item.price;
 
-    get("formTitle").textContent = "Edit Material";
-    get("saveButton").textContent = "Update Material";
-    get("cancelButton").classList.remove("hidden");
+  get("formTitle").textContent = "Edit Material";
+  get("saveButton").textContent = "Update Material";
+  get("cancelButton").classList.remove("hidden");
 
-    get("materialForm").scrollIntoView({
-        behavior: "smooth"
-    });
+  get("materialForm").scrollIntoView({
+    behavior: "smooth"
+  });
 
 }
 
-// DELETE MATERIAL
+/* DELETE MATERIAL */
 
 function deleteMaterial(id) {
 
-    if (!confirm("Are you sure you want to delete this material?")) {
-        return;
-    }
+  if (!confirm("Are you sure you want to delete this material?")) {
+    return;
+  }
 
-    inventory = inventory.filter(item => item.id !== id);
+  inventory = inventory.filter(item => item.id !== id);
 
-    saveInventory();
-    renderMaterials();
+  saveInventory();
+  renderMaterials();
 
 }
 
-// CANCEL EDIT
+/* CANCEL EDIT */
 
 get("cancelButton").addEventListener("click", () => {
 
-    get("materialForm").reset();
-    get("editId").value = "";
+  get("materialForm").reset();
+  get("editId").value = "";
 
-    get("formTitle").textContent = "Add New Material";
-    get("saveButton").textContent = "Add Material";
+  get("formTitle").textContent = "Add New Material";
+  get("saveButton").textContent = "Add Material";
 
-    get("cancelButton").classList.add("hidden");
+  get("cancelButton").classList.add("hidden");
 
 });
 
-// PROJECT COST CALCULATOR
+/* ===================================
+   PROJECT COST CALCULATOR
+=================================== */
 
 function calculateCost() {
 
-    const materials = inventory.reduce(
-        (sum, item) => sum + item.quantity * item.price,
-        0
-    );
+  const materials = inventory.reduce(
+    (sum, item) => sum + item.quantity * item.price,
+    0
+  );
 
-    const labour = Number(get("labour").value) || 0;
-    const transport = Number(get("transport").value) || 0;
-    const other = Number(get("other").value) || 0;
+  const labour = Number(get("labour").value) || 0;
+  const transport = Number(get("transport").value) || 0;
+  const other = Number(get("other").value) || 0;
 
-    const total = materials + labour + transport + other;
+  const total = materials + labour + transport + other;
 
-    get("materialCost").textContent = money(materials);
+  get("materialCost").textContent = money(materials);
 
-    get("totalCost").textContent =
-        "Total Project Cost: " + money(total);
+  get("totalCost").textContent =
+    "Total Project Cost: " + money(total);
 
-    get("expenses").textContent = money(total);
+  get("expenses").textContent = money(total);
 
 }
 
 get("calculateButton").addEventListener(
-    "click",
-    calculateCost
+  "click",
+  calculateCost
 );
 
 ["labour", "transport", "other"].forEach(id => {
 
-    get(id).addEventListener("input", calculateCost);
+  get(id).addEventListener("input", calculateCost);
 
 });
 
-// SEARCH AND FILTER
+/* ===================================
+   SEARCH AND FILTER
+=================================== */
 
 get("search").addEventListener(
-    "input",
-    renderMaterials
+  "input",
+  renderMaterials
 );
 
 get("filterCategory").addEventListener(
-    "change",
-    renderMaterials
+  "change",
+  renderMaterials
 );
 
-// CUSTOMER QUOTATION GENERATOR
+/* ===================================
+   QUOTATION GENERATOR
+=================================== */
 
 function generateQuotation() {
 
-    const customer = get("customerName").value.trim();
-    const address = get("projectAddress").value.trim();
+  const customer = get("customerName").value.trim();
+  const phone = get("customerPhone").value.trim();
+  const email = get("customerEmail").value.trim();
+  const location = get("projectLocation").value.trim();
+  const address = get("projectAddress").value.trim();
 
-    if (!customer || !address) {
-        alert("Please enter the customer name and project address.");
-        return;
-    }
+  if (!customer || !address) {
+    alert("Please enter the customer name and project address.");
+    return;
+  }
 
-    if (!inventory.length) {
-        alert("Please add materials before generating a quotation.");
-        return;
-    }
+  if (!inventory.length) {
+    alert("Please add materials before generating a quotation.");
+    return;
+  }
 
-    const labour = Number(get("quoteLabour").value);
-    const transport = Number(get("quoteTransport").value);
-    const other = Number(get("quoteOther").value);
+  if (inventory.length > 50) {
+    alert("Your original quotation template supports 50 material rows.");
+    return;
+  }
 
-    if (
-        !Number.isFinite(labour) || labour < 0 ||
-        !Number.isFinite(transport) || transport < 0 ||
-        !Number.isFinite(other) || other < 0
-    ) {
-        alert("Please enter valid expense amounts.");
-        return;
-    }
+  const labour = Number(get("quoteLabour").value);
+  const transport = Number(get("quoteTransport").value);
+  const other = Number(get("quoteOther").value);
+  const discount = Number(get("quoteDiscount").value);
 
-    const materialTotal = inventory.reduce(
-        (sum, item) => sum + item.quantity * item.price,
-        0
-    );
+  if (
+    [labour, transport, other, discount].some(
+      value => !Number.isFinite(value) || value < 0
+    )
+  ) {
+    alert("Please enter valid quotation amounts.");
+    return;
+  }
 
-    const grandTotal =
-        materialTotal + labour + transport + other;
+  const materialTotal = inventory.reduce(
+    (sum, item) => sum + item.quantity * item.price,
+    0
+  );
 
-    const reference = "EPS-" +
-        new Date().toISOString().slice(0, 10).replaceAll("-", "") +
-        "-" + Math.floor(Math.random() * 9000 + 1000);
+  const subtotal = materialTotal + labour + transport + other;
 
-    const rows = inventory.map(item => `
-        <tr>
-            <td>${escapeHTML(item.name)}</td>
-            <td>${escapeHTML(item.quantity)}</td>
-            <td>${money(item.price)}</td>
-            <td>${money(item.quantity * item.price)}</td>
-        </tr>
-    `).join("");
+  if (discount > subtotal) {
+    alert("Discount cannot exceed the subtotal.");
+    return;
+  }
 
-    get("quotationPreview").innerHTML = `
+  const grandTotal = subtotal - discount;
 
-        <div class="quote-header">
-            <h2>ELITE PIPE SOLUTIONS</h2>
-            <p>Plumbing Installation & Project Services</p>
-            <p>Alagbole, Ogun State (Lagos area also covered)</p>
-            <p>Email: ajamilezy@gmail.com</p>
-        </div>
+  const reference = "EPS-" +
+    new Date().toISOString().slice(0, 10).replaceAll("-", "") +
+    "-" + Math.floor(Math.random() * 9000 + 1000);
 
-        <h2>CUSTOMER QUOTATION</h2>
+  const rows = inventory.map((item, index) => `
 
-        <div class="quote-details">
-            <p><strong>Reference:</strong> ${reference}</p>
-            <p><strong>Date:</strong> ${new Date().toLocaleDateString("en-NG")}</p>
-            <p><strong>Customer:</strong> ${escapeHTML(customer)}</p>
-            <p><strong>Project Address:</strong> ${escapeHTML(address)}</p>
-        </div>
+    <div class="quote-row">
 
-        <h3 style="margin-top:20px">Material Breakdown</h3>
+      <span>${escapeHTML(item.name)}</span>
 
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Description</th>
-                        <th>QTY</th>
-                        <th>Rate (₦)</th>
-                        <th>Amount (₦)</th>
-                    </tr>
-                </thead>
+      <span>${escapeHTML(item.quantity)}</span>
 
-                <tbody>${rows}</tbody>
-            </table>
-        </div>
+      <span>${money(item.price)}</span>
 
-        <h3 style="margin-top:20px">Project Expenses</h3>
+      <span>${money(item.quantity * item.price)}</span>
 
-        <div class="quote-expenses">
-            <p>Materials: ${money(materialTotal)}</p>
-            <p>Labour: ${money(labour)}</p>
-            <p>Transportation: ${money(transport)}</p>
-            <p>Other Expenses: ${money(other)}</p>
-        </div>
+      <span>${escapeHTML(item.remark || "")}</span>
 
-        <div class="quote-total">
-            GRAND TOTAL: ${money(grandTotal)}
-        </div>
+    </div>
 
-        <p style="margin-top:18px">
-            <strong>Remarks:</strong>
-            ${escapeHTML(get("quoteRemark").value)}
-        </p>
+  `).join("");
 
-        <p style="margin-top:35px">
-            Thank you for choosing ELITE PIPE SOLUTIONS.
-        </p>
+  const preview = get("quotationPreview");
 
-    `;
+  preview.innerHTML = `
 
-    get("quotationPreview").style.display = "block";
+    <div class="quote-overlay">
 
-    get("printQuote").classList.remove("hidden");
+      <!-- UPDATED BUSINESS ADDRESS -->
 
-    get("quotationPreview").scrollIntoView({
-        behavior: "smooth"
-    });
+      <div class="quote-contact-update">
+        LAGOS STATE, NIGERIA<br>
+        LAGOS AND OTHER STATES COVERED
+      </div>
+
+      <!-- QUOTATION INFORMATION -->
+
+      <div class="quote-reference">
+        ${escapeHTML(reference)}
+      </div>
+
+      <div class="quote-date">
+        ${new Date().toLocaleDateString("en-NG")}
+      </div>
+
+      <!-- CUSTOMER DETAILS -->
+
+      <div class="quote-field client-name">
+        ${escapeHTML(customer)}
+      </div>
+
+      <div class="quote-field client-phone">
+        ${escapeHTML(phone)}
+      </div>
+
+      <div class="quote-field client-email">
+        ${escapeHTML(email)}
+      </div>
+
+      <div class="quote-field project-location">
+        ${escapeHTML(location)}
+      </div>
+
+      <div class="quote-field project-address">
+        ${escapeHTML(address)}
+      </div>
+
+      <div class="quote-field quote-validity">
+        ${escapeHTML(get("quoteValidity").value)}
+      </div>
+
+      <!-- MATERIALS -->
+
+      <div class="quote-rows">
+        ${rows}
+      </div>
+
+      <!-- TOTALS -->
+
+      <div class="quote-totals">
+
+        <div>${money(subtotal)}</div>
+
+        <div>${money(discount)}</div>
+
+        <div>${money(grandTotal)}</div>
+
+      </div>
+
+      <div class="quote-remark">
+        Remark: ${escapeHTML(get("quoteRemark").value)}
+      </div>
+
+    </div>
+
+  `;
+
+  preview.style.display = "block";
+
+  get("printQuote").classList.remove("hidden");
+  get("newQuote").classList.remove("hidden");
+
+  preview.scrollIntoView({
+    behavior: "smooth"
+  });
 
 }
 
-// GENERATE QUOTATION BUTTON
+/* GENERATE BUTTON */
 
 get("generateQuote").addEventListener(
-    "click",
-    generateQuotation
+  "click",
+  generateQuotation
 );
 
-// PRINT OR SAVE AS PDF
+/* PRINT / SAVE PDF */
 
 get("printQuote").addEventListener("click", () => {
-    window.print();
+
+  window.print();
+
 });
 
-// INITIAL DISPLAY
+/* NEW QUOTATION */
+
+get("newQuote").addEventListener("click", () => {
+
+  get("quotationPreview").style.display = "none";
+
+  get("printQuote").classList.add("hidden");
+  get("newQuote").classList.add("hidden");
+
+  get("customerName").value = "";
+  get("customerPhone").value = "";
+  get("customerEmail").value = "";
+  get("projectLocation").value = "";
+  get("projectAddress").value = "";
+  get("projectTitle").value = "";
+
+  get("quoteLabour").value = 0;
+  get("quoteTransport").value = 0;
+  get("quoteOther").value = 0;
+  get("quoteDiscount").value = 0;
+
+  get("quoteRemark").value = "Negotiable";
+
+  get("customerName").scrollIntoView({
+    behavior: "smooth"
+  });
+
+});
+
+/* ===================================
+   INITIAL DISPLAY
+=================================== */
 
 renderMaterials();
 
@@ -953,4 +1251,3 @@ renderMaterials();
 
 </body>
 </html>
-
